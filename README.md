@@ -1,5 +1,13 @@
 # Synthetic Medical Data Generation using GANs
 
+**[Try the interactive demo](https://prashant-ambati.github.io/Generative-Adversarial-Networks-for-Synthetic-Medical-Data/)** · [Demo source](docs/demo.js) · No sign-in required
+
+Fit a tiny adversarial generator to an illustrative age distribution. Inspect its coverage and failure modes.
+
+A one-dimensional GAN learns location and spread from generated examples. The discriminator uses a linear and a quadratic feature. No patient data, medical recommendations or privacy claims.
+
+Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
+
 **Built by Prashant Ambati**
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://generative-adversarial-networks-for-synthetic-medical-data-3tg.streamlit.app)
