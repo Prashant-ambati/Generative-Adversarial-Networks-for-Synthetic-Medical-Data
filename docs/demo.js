@@ -151,6 +151,26 @@ function render() {
     ) +
     graph([real, fake]) +
     '<small>Age bins · five-year steps centered around 50 · outer bins include tails<br>Mint reference / orange generated</small><p>A single bell-shaped generator can miss two peaks even when the mean matches.</p>'
+  const diffs = real.map((n, i) => Math.abs(n - fake[i])),
+    worst = diffs.indexOf(Math.max(...diffs))
+  out.innerHTML +=
+    '<p>Largest count gap · bin ' +
+    (worst + 1) +
+    ' of 12 · ' +
+    real[worst] +
+    ' reference / ' +
+    fake[worst] +
+    ' generated</p>' +
+    real
+      .map((n, i) =>
+        bar(
+          'Bin ' + (i + 1),
+          fake[i],
+          Math.max(...real, ...fake),
+          fake[i] + ' vs ' + n,
+        ),
+      )
+      .join('')
 }
 
 render()
